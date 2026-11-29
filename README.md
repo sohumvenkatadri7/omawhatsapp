@@ -53,10 +53,12 @@ requests receipts with wacli 0.19.0+; WhatsApp privacy settings still apply. Scr
 only. See [privacy](docs/PRIVACY.md).
 
 **App lock & safe link confirmation.** Set a local App Lock PIN under
-Settings → Reading & privacy (stored as a salted PBKDF2-SHA256 hash in
-`preferences.json`, auto-locking when the window closes, with a **Lock**
-button for immediate locking). External links, map locations, and external
-files prompt for confirmation with the full target before opening.
+Settings → Reading (stored as a salted PBKDF2-SHA256 hash in
+`preferences.json`), with configurable inactivity auto-lock (`1 min`, `15 min`,
+`1 hour`, or `On close`), automatic locking on close across both the full
+window and the bar dropdown, and a **Lock** button for immediate locking.
+External links, map locations, and external files prompt for confirmation with
+the full target before opening.
 
 **Ready for your agent.** An agent skill and an MCP server with 46 tools let
 Claude Code and other agents read and act on WhatsApp for you. Tools that
@@ -84,7 +86,7 @@ conversation is included in this repository.
 ```bash
 omarchy pkg add gcc pkgconf ffmpeg
 omarchy pkg aur add wacli-bin
-omarchy plugin add https://github.com/MoizIbnYousaf/Omarchy-Whatsapp --enable
+omarchy plugin add https://github.com/sohumvenkatadri7/omawhatsapp --enable
 ```
 
 The native clipboard-safe editors and isolated media worker build locally against your installed Qt on first launch (and rebuild after a Qt update). No code is downloaded during that build. Media previews use bounded child processes; FFmpeg regenerates audio/video previews without original metadata. Oversized or unsupported previews show an error, and original attachments remain available to save. See [media limits](docs/MEDIA-SECURITY.md). If the compiler or matching Qt headers are unavailable, the app keeps its editors unloaded and reports the problem.
@@ -121,11 +123,13 @@ the same linked device and history, so nothing is linked again.
 
 ## Update and remove
 
-**Update.** Settings → Updates checks the repository and runs
-`omarchy plugin update` in a terminal, which shows the changes and asks
-first; the shell then restarts to load them. From a terminal:
+**Update.** Settings → Updates checks the repository, or run
+`omawhatsapp self-update` / `omarchy plugin update` in a terminal, which shows
+the changes and asks first; the shell then restarts to load them:
 
 ```bash
+omawhatsapp self-update
+# or
 omarchy plugin update io.github.moizibnyousaf.omawhatsapp && omarchy restart shell
 ```
 
